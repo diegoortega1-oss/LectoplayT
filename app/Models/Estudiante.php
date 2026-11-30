@@ -26,6 +26,17 @@ class Estudiante extends Model
         return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
     }
 
+    public function docentes(): BelongsToMany
+    {
+        return $this->belongsToMany(Docente::class, 'docente_estudiante', 'id_estudiante', 'id_docente')
+            ->withPivot('estado', 'fecha_asignacion')->withTimestamps();
+    }
+
+    public function docentesActivos(): BelongsToMany
+    {
+        return $this->docentes()->wherePivot('estado', 'ACTIVA');
+    }
+
     public function nivelActual(): BelongsTo
     {
         return $this->belongsTo(Nivel::class, 'nivel_actual_id', 'id_nivel');

@@ -5,6 +5,7 @@ use App\Http\Controllers\StudentActivityController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\StudentDiagnosticController;
 use App\Http\Controllers\StudentProgressController;
+use App\Http\Controllers\TeacherController;
 use App\Http\Middleware\EnsureStudentDiagnosticAccess;
 use App\Models\Usuario;
 use Illuminate\Support\Facades\Route;
@@ -37,8 +38,11 @@ Route::middleware('auth')->group(function () {
             Route::get('/estudiante/intentos/{intento}/resultado', [StudentActivityController::class, 'result'])->name('student.attempts.result');
         });
     });
-    Route::view('/docente', 'auth.panel', ['titulo' => 'Docente'])
-        ->middleware('role:'.Usuario::ROL_DOCENTE)->name('panel.docente');
+    Route::middleware('role:'.Usuario::ROL_DOCENTE)->prefix('docente')->group(function () {
+        Route::get('/', [TeacherController::class, 'dashboard'])->name('panel.docente');
+        Route::get('/estudiantes', [TeacherController::class, 'index'])->name('docente.estudiantes.index');
+        Route::get('/estudiantes/{estudiante}', [TeacherController::class, 'show'])->whereNumber('estudiante')->name('docente.estudiantes.show');
+    });
     Route::view('/administrador', 'auth.panel', ['titulo' => 'Administrador'])
         ->middleware('role:'.Usuario::ROL_ADMINISTRADOR)->name('panel.administrador');
 });
