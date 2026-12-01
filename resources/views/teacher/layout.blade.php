@@ -12,7 +12,7 @@
         <nav class="nav" aria-label="Navegación docente">
             <a class="{{ request()->routeIs('panel.docente') ? 'active' : '' }}" href="{{ route('panel.docente') }}">Inicio</a>
             <a class="{{ request()->routeIs('docente.estudiantes.*') ? 'active' : '' }}" href="{{ route('docente.estudiantes.index') }}">Mis estudiantes</a>
-            <span class="disabled">Seguimiento académico <small>Próximamente</small></span><span class="disabled">Actividades <small>Próximamente</small></span><span class="disabled">Alertas <small>Próximamente</small></span>
+            <a class="{{ request()->routeIs('docente.seguimiento') ? 'active' : '' }}" href="{{ route('docente.seguimiento') }}">Seguimiento académico</a><a class="{{ request()->routeIs('docente.actividades.*') ? 'active' : '' }}" href="{{ route('docente.actividades.index') }}">Actividades</a><a class="{{ request()->routeIs('docente.alertas') ? 'active' : '' }}" href="{{ route('docente.alertas') }}">Alertas</a>
         </nav>
     </aside>
     <div class="main"><header class="top"><div><strong>@yield('title')</strong><span class="muted">Panel docente</span></div><div class="row"><div><strong>{{ $docente->nombre }} {{ $docente->apellido }}</strong><span class="muted">Docente</span></div><form method="POST" action="{{ route('logout') }}">@csrf<button class="logout">Cerrar sesión</button></form></div></header><main class="content">@yield('content')</main></div>

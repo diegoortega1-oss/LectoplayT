@@ -80,7 +80,7 @@ class TeacherStudentProgressService
     {
         $query = DB::table('actividad_intento as i')->join('actividad as a', 'a.id_actividad', '=', 'i.actividad_id')->leftJoin('nivel as n', 'n.id_nivel', '=', 'a.nivel_id')
             ->where('i.estudiante_id', $estudiante->id_estudiante)
-            ->select('i.id_intento', 'i.estado', 'i.puntaje', 'i.fecha_inicio', 'i.fecha_fin', 'i.puntos_obtenidos', 'a.titulo', 'n.nombre as nivel')
+            ->select('i.id_intento', 'i.estado', 'i.puntaje', 'i.fecha_inicio', 'i.fecha_fin', 'i.puntos_obtenidos', 'a.id_actividad', 'a.estado as actividad_estado', 'a.titulo', 'n.nombre as nivel')
             ->selectRaw('(SELECT COUNT(*) FROM actividad_intento anterior WHERE anterior.estudiante_id = i.estudiante_id AND anterior.actividad_id = i.actividad_id AND (anterior.fecha_inicio < i.fecha_inicio OR (anterior.fecha_inicio = i.fecha_inicio AND anterior.id_intento <= i.id_intento))) AS numero');
         if (! empty($params['titulo'])) $query->where('a.titulo', 'like', '%'.$params['titulo'].'%');
         if (! empty($params['nivel_actividad'])) $query->where('a.nivel_id', $params['nivel_actividad']);

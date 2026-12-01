@@ -2,6 +2,7 @@
 @section('title', 'Inicio')
 @section('content')
 <h1>Hola, {{ $docente->nombre }}</h1><p class="intro">Aquí tienes un resumen de tus estudiantes asignados.</p>
+<section class="panel" style="margin-bottom:20px"><div class="row"><div><strong>Alertas académicas activas: {{ $alertasDashboard->count() }}</strong><br><span class="muted">Prioridad alta: {{ $alertasDashboard->where('prioridad', 'ALTA')->count() }}</span></div><a class="link" href="{{ route('docente.alertas') }}">Ver alertas →</a></div></section>
 <div class="cards">
     <div class="card">Estudiantes asignados<b>{{ $estudiantes->count() }}</b></div>
     <div class="card">Diagnóstico finalizado<b>{{ $estudiantes->whereNotNull('diagnostico_id')->count() }}</b></div>

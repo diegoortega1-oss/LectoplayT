@@ -1,0 +1,14 @@
+@extends('teacher.layout')
+@section('title', 'Seguimiento académico')
+@section('content')
+<style>.group-tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid #e2dcea;margin:22px 0}.group-tabs a{padding:12px;white-space:nowrap}.group-tabs a.active{color:#6846a8;border-bottom:3px solid #6846a8;font-weight:700}.group-chart{display:flex;gap:14px;overflow-x:auto;padding:12px 0}.group-chart-item{width:120px;flex:none;text-align:center;font-size:12px}.group-column{height:160px;width:38px;background:#f1edf8;display:flex;align-items:flex-end;margin:8px auto}.group-column span{width:100%;background:#8061bb;min-height:3px}.section-gap{margin-top:22px}.note{background:#f8f5ff;border-radius:10px;padding:14px;color:#5c5270}</style>
+<h1>Seguimiento académico</h1><p class="intro">Análisis de tus estudiantes con asignación activa.</p>
+<form class="filters" method="GET"><input type="hidden" name="tab" value="{{ $tab }}">@if(request()->filled('buscar'))<input type="hidden" name="buscar" value="{{ request('buscar') }}">@endif @if(request()->filled('orden'))<input type="hidden" name="orden" value="{{ request('orden') }}">@endif
+<select name="nivel" aria-label="Nivel actual"><option value="">Todos los niveles actuales</option>@foreach($datos['niveles'] as $nivel)<option value="{{ $nivel->id_nivel }}" @selected((string)request('nivel') === (string)$nivel->id_nivel)>{{ $nivel->nombre }}</option>@endforeach</select>
+<select name="estudiante" aria-label="Estudiante"><option value="">Todos los estudiantes asignados</option>@foreach($datos['opciones'] as $opcion)<option value="{{ $opcion->id_estudiante }}" @selected((string)request('estudiante') === (string)$opcion->id_estudiante)>{{ $opcion->nombre }} {{ $opcion->apellido }}</option>@endforeach</select>
+<label>Desde <input type="date" name="desde" value="{{ request('desde') }}"></label><label>Hasta <input type="date" name="hasta" value="{{ request('hasta') }}"></label><button class="primary">Aplicar filtros</button><a class="link" href="{{ route('docente.seguimiento', ['tab'=>$tab]) }}">Restablecer</a></form>
+<p class="muted">Conjunto actual: {{ $datos['grupo']->count() }} estudiantes. Nivel y asignación son actuales. Fechas: {{ request('desde') ?: 'sin inicio' }} a {{ request('hasta') ?: 'sin fin' }}; se aplican solo a eventos fechados.</p>
+<nav class="group-tabs" aria-label="Apartados de seguimiento">@foreach(['resumen'=>'Resumen grupal','comprension'=>'Comprensión lectora','evolucion'=>'Evolución académica','participacion'=>'Participación y adaptación'] as $clave=>$titulo)<a class="{{ $tab === $clave ? 'active' : '' }}" @if($tab === $clave) aria-current="page" @endif href="{{ route('docente.seguimiento', array_merge(request()->except(['tab','page']), ['tab'=>$clave])) }}">{{ $titulo }}</a>@endforeach</nav>
+@if($datos['grupo']->isEmpty())<p class="note">No hay estudiantes asignados que coincidan con los filtros seleccionados.</p>@endif
+@include('teacher.group.'.$tab)
+@endsection

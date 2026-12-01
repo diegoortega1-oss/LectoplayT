@@ -6,6 +6,7 @@ use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\StudentDiagnosticController;
 use App\Http\Controllers\StudentProgressController;
 use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\TeacherActivityController;
 use App\Http\Middleware\EnsureStudentDiagnosticAccess;
 use App\Models\Usuario;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,10 @@ Route::middleware('auth')->group(function () {
     });
     Route::middleware('role:'.Usuario::ROL_DOCENTE)->prefix('docente')->group(function () {
         Route::get('/', [TeacherController::class, 'dashboard'])->name('panel.docente');
+        Route::get('/seguimiento', [TeacherController::class, 'seguimiento'])->name('docente.seguimiento');
+        Route::get('/alertas', [TeacherController::class, 'alertas'])->name('docente.alertas');
+        Route::get('/actividades', [TeacherActivityController::class, 'index'])->name('docente.actividades.index');
+        Route::get('/actividades/{actividad}', [TeacherActivityController::class, 'show'])->whereNumber('actividad')->name('docente.actividades.show');
         Route::get('/estudiantes', [TeacherController::class, 'index'])->name('docente.estudiantes.index');
         Route::get('/estudiantes/{estudiante}', [TeacherController::class, 'show'])->whereNumber('estudiante')->name('docente.estudiantes.show');
     });

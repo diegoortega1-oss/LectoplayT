@@ -30,7 +30,7 @@ class TeacherStudentsService
 
         return $docente->estudiantesActivos()
             ->select('estudiante.id_estudiante', 'estudiante.id_usuario', 'estudiante.nombre', 'estudiante.apellido', 'estudiante.nivel_actual_id')
-            ->with(['usuario:id_usuario,estado', 'nivelActual:id_nivel,nombre'])
+            ->with(['usuario:id_usuario,estado,rol', 'nivelActual:id_nivel,nombre'])
             ->selectSub((clone $diagnostico)->select('evaluacion.id_evaluacion')->limit(1), 'diagnostico_id')
             ->selectSub((clone $diagnostico)->select('evaluacion.nivel_id')->limit(1), 'nivel_inicial_id')
             ->selectSub((clone $primeros)->selectRaw('COUNT(*)'), 'actividades_completadas')
